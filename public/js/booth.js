@@ -232,7 +232,30 @@ function capturePhoto() {
     // mirror to match on-screen preview
     ctx.translate(x + frameW, y);
     ctx.scale(-1, 1);
-    ctx.drawImage(video, 0, 0, frameW, frameH);
+
+    // Crop-to-fill (like CSS object-fit: cover) instead of stretching,
+    // so the video keeps its real aspect ratio and just fills the frame.
+    const vw = video.videoWidth || frameW;
+    const vh = video.videoHeight || frameH;
+    const targetRatio = frameW / frameH;
+    const sourceRatio = vw / vh;
+
+    let sx, sy, sWidth, sHeight;
+    if (sourceRatio > targetRatio) {
+      // source is wider than target -> crop left/right
+      sHeight = vh;
+      sWidth = vh * targetRatio;
+      sx = (vw - sWidth) / 2;
+      sy = 0;
+    } else {
+      // source is taller than target -> crop top/bottom
+      sWidth = vw;
+      sHeight = vw / targetRatio;
+      sx = 0;
+      sy = (vh - sHeight) / 2;
+    }
+
+    ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, frameW, frameH);
     ctx.restore();
 
     // border

@@ -146,6 +146,9 @@ h1, h2, .btn, .booth-logo, .frame-label {
 }
 
 .join-form { display: flex; gap: 10px; }
+@media (max-width: 500px) {
+  .join-form {flex-direction: column;}
+}
 .join-form input {
   flex: 1;
   border: 2px solid #DDD0FA;
