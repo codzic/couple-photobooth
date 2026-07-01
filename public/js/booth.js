@@ -197,14 +197,14 @@ function capturePhoto() {
   const ctx = captureCanvas.getContext('2d');
 
   const frameW = 640;
-  const frameH = 480;
+  const frameH = 560; // taller now that label space is reclaimed
   const gap = 40;
   const padding = 30;
-  const labelHeight = 60;
   const headerHeight = 90;
+  const bottomPadding = 30;
 
   captureCanvas.width = frameW * 2 + gap + padding * 2;
-  captureCanvas.height = frameH + padding * 2 + labelHeight + headerHeight;
+  captureCanvas.height = headerHeight + frameH + bottomPadding;
 
   // Background gradient
   const grad = ctx.createLinearGradient(0, 0, captureCanvas.width, captureCanvas.height);
@@ -219,7 +219,7 @@ function capturePhoto() {
   ctx.textAlign = 'center';
   ctx.fillText('🎂 Happy Birthday 🎂', captureCanvas.width / 2, 55);
 
-  const drawFrame = (video, x, borderColor, label) => {
+  const drawFrame = (video, x, borderColor) => {
     const y = headerHeight;
     // white card behind
     ctx.fillStyle = '#FFFFFF';
@@ -263,19 +263,13 @@ function capturePhoto() {
     ctx.strokeStyle = borderColor;
     roundRect(ctx, x, y, frameW, frameH, 12);
     ctx.stroke();
-
-    // label
-    ctx.fillStyle = '#4C1D95';
-    ctx.font = '600 26px Fredoka, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, x + frameW / 2, y + frameH + 45);
   };
 
   const leftX = padding;
   const rightX = padding + frameW + gap;
 
-  drawFrame(localVideo, leftX, '#818CF8', 'You 💜');
-  drawFrame(remoteVideo, rightX, '#C084FC', 'Her 💙');
+  drawFrame(localVideo, leftX, '#818CF8');
+  drawFrame(remoteVideo, rightX, '#C084FC');
 
   // Heart stitch in the middle
   ctx.font = '48px sans-serif';
