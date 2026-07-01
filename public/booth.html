@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Hearts Photobooth 💜💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="booth-body">
+
+  <div class="floaters" aria-hidden="true"></div>
+
+  <header class="booth-header">
+    <div class="booth-logo">Two Hearts <span>Photobooth</span></div>
+    <div class="room-pill" id="room-pill">
+      Room: <strong id="room-code-display">------</strong>
+      <button id="copy-link-btn" title="Copy invite link">🔗</button>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner">Setting things up…</div>
+
+  <main class="booth-stage">
+    <div class="frame-pair" id="frame-pair">
+      <div class="frame frame-left">
+        <div class="frame-inner">
+          <video id="local-video" autoplay playsinline muted></video>
+          <div class="frame-label">You 💜</div>
+        </div>
+      </div>
+
+      <div class="stitch" aria-hidden="true">
+        <div class="stitch-heart">💗</div>
+      </div>
+
+      <div class="frame frame-right">
+        <div class="frame-inner">
+          <video id="remote-video" autoplay playsinline></video>
+          <div class="waiting-overlay" id="waiting-overlay">
+            <div class="waiting-spinner"></div>
+            <p>Waiting for her to join…</p>
+          </div>
+          <div class="frame-label">Her 💙</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="countdown" id="countdown"></div>
+      <button id="capture-btn" class="capture-btn" disabled title="Waiting for both cameras">
+        <span class="capture-btn-inner"></span>
+      </button>
+      <p class="controls-hint" id="controls-hint">Waiting for your partner to connect…</p>
+    </div>
+  </main>
+
+  <!-- Result modal -->
+  <div id="result-modal" class="result-modal hidden">
+    <div class="result-card">
+      <button class="result-close" id="result-close">✕</button>
+      <h2 class="result-title">Say Cheese! 🎂</h2>
+      <canvas id="result-canvas"></canvas>
+      <div class="result-actions">
+        <button id="download-btn" class="btn btn-primary">⬇ Download Photo</button>
+        <button id="retake-btn" class="btn btn-secondary">Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="capture-canvas" class="hidden-canvas"></canvas>
+
+  <script src="/js/booth.js"></script>
+</body>
+</html>
