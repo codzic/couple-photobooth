@@ -38,12 +38,28 @@ let ws = null;
 let isInitiator = false;
 let remoteConnected = false;
 
-const rtcConfig = {
+let rtcConfig = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' }
   ]
 };
+
+async function fetchTurnCredentials() {
+  try {
+    const res = await fetch('/api/turn-credentials');
+    const data = await res.json();
+    if (data.iceServers && data.iceServers.length > 0) {
+      // Merge TURN servers alongside the existing STUN servers.
+      rtcConfig = {
+        iceServers: [...rtcConfig.iceServers, ...data.iceServers]
+      };
+    }
+  } catch (err) {
+    // Fetch failed entirely — proceed with STUN-only config.
+    console.warn('Could not fetch TURN credentials, continuing with STUN only.');
+  }
+}
 
 async function init() {
   try {
@@ -53,6 +69,7 @@ async function init() {
     statusBanner.textContent = 'Camera access denied — allow camera permissions to continue.';
     return;
   }
+  await fetchTurnCredentials();
   connectSignaling();
 }
 

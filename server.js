@@ -24,6 +24,27 @@ app.get('/api/create-room', (req, res) => {
   res.json({ roomId });
 });
 
+// Fetch TURN credentials server-side so the Metered API key never
+// appears in the frontend source code (visible to anyone via view-source).
+const METERED_DOMAIN = process.env.METERED_DOMAIN || 'codzic.metered.live';
+const METERED_API_KEY = process.env.METERED_API_KEY || '1a1fb04d7950ec710a58a6bc9f220ff8e81c';
+
+app.get('/api/turn-credentials', async (req, res) => {
+  try {
+    const url = `https://${METERED_DOMAIN}/api/v1/turn/credentials?apiKey=${METERED_API_KEY}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Metered API responded with ${response.status}`);
+    }
+    const iceServers = await response.json();
+    res.json({ iceServers });
+  } catch (err) {
+    console.error('Failed to fetch TURN credentials:', err.message);
+    // Fall back to STUN-only; peers on friendly networks will still connect.
+    res.json({ iceServers: [], fallback: true });
+  }
+});
+
 wss.on('connection', (ws) => {
   ws.roomId = null;
 
